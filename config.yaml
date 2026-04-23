@@ -1,0 +1,86 @@
+project:
+  name: Fraud Detection System
+  version: 1.0.0
+
+data:
+  raw_path: data/transactions.csv
+  processed_path: data/processed_transactions.csv
+  n_samples: 100000
+  fraud_ratio: 0.015         # 1.5% fraud rate (realistic)
+  random_seed: 42
+
+features:
+  numerical:
+    - amount
+    - hour_of_day
+    - day_of_week
+    - time_since_last_txn
+    - txn_count_24h
+    - avg_amount_7d
+    - amount_zscore
+    - distance_from_home
+  categorical:
+    - merchant_category
+    - card_type
+    - transaction_type
+    - country_code
+
+preprocessing:
+  scaler: robust              # robust | standard | minmax
+  handle_missing: median
+  outlier_cap_percentile: 99
+
+imbalance:
+  strategy: smote             # smote | adasyn | undersample | combined | none
+  smote_k_neighbors: 5
+  sampling_ratio: 0.3         # target minority:majority ratio
+
+isolation_forest:
+  n_estimators: 200
+  contamination: 0.015
+  max_samples: auto
+  random_state: 42
+  n_jobs: -1
+
+autoencoder:
+  encoding_dims: [64, 32, 16, 8]
+  activation: relu
+  dropout_rate: 0.2
+  learning_rate: 0.001
+  epochs: 50
+  batch_size: 256
+  validation_split: 0.1
+  threshold_percentile: 95   # reconstruction error percentile for anomaly
+
+ensemble:
+  if_weight: 0.4
+  ae_weight: 0.6
+  final_threshold: 0.5
+
+alerts:
+  critical_threshold: 0.80
+  high_threshold: 0.60
+  medium_threshold: 0.40
+  alert_log_path: results/alerts.csv
+
+evaluation:
+  test_size: 0.2
+  metrics:
+    - roc_auc
+    - pr_auc
+    - f1_weighted
+    - f1_macro
+    - precision
+    - recall
+
+output:
+  models_dir: models/saved
+  results_dir: results
+  plots_dir: results/plots
+  predictions_path: results/predictions.csv
+
+dashboard:
+  host: 0.0.0.0
+  port: 8050
+  debug: false
+  refresh_interval: 5000     # ms

@@ -1,0 +1,100 @@
+/* dashboard/assets/style.css */
+/* Auto-loaded by Dash from the assets/ directory */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg:       #0A0E1A;
+  --card:     #111827;
+  --border:   #1F2937;
+  --critical: #EF4444;
+  --high:     #F97316;
+  --medium:   #EAB308;
+  --low:      #22C55E;
+  --legit:    #06B6D4;
+  --text:     #E5E7EB;
+  --muted:    #6B7280;
+  --accent:   #6366F1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--card); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* DataTable overrides */
+.dash-spreadsheet-container .dash-spreadsheet-inner th {
+  background-color: var(--border) !important;
+  color: var(--muted) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.1em !important;
+}
+
+.dash-spreadsheet-container .dash-spreadsheet-inner td {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  border-color: var(--border) !important;
+}
+
+/* Filter input */
+.dash-filter input {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Pagination */
+.previous-page, .next-page, .last-page, .first-page {
+  color: var(--accent) !important;
+}
+
+/* Card hover effect */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Pulse animation for LIVE indicator */
+@keyframes pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.live-indicator {
+  animation: pulse 2s infinite;
+}
+
+/* Alert badge */
+.alert-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.badge-critical { background: rgba(239,68,68,0.2);  color: #EF4444; border: 1px solid #EF444466; }
+.badge-high     { background: rgba(249,115,22,0.2); color: #F97316; border: 1px solid #F9731666; }
+.badge-medium   { background: rgba(234,179,8,0.2);  color: #EAB308; border: 1px solid #EAB30866; }
+.badge-low      { background: rgba(34,197,94,0.2);  color: #22C55E; border: 1px solid #22C55E66; }
